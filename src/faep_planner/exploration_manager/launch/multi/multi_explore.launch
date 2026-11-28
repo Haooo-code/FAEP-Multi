@@ -41,6 +41,10 @@
   <arg name="target_x" default="5.0"/>
   <arg name="target_y" default="5.0"/>
   <arg name="target_z" default="1.0"/>
+  <arg name="target_positions" default=""/>
+  <arg name="multi_target_mode" default="false"/>
+  <arg name="expected_marker_count" default="0"/>
+  <arg name="global_timeout" default="900.0"/>
   <arg name="target_prior_x" default="5.0"/>
   <arg name="target_prior_y" default="5.0"/>
   <arg name="target_prior_z" default="1.0"/>
@@ -72,7 +76,7 @@
     <param name="tick_period" value="0.2"/>
     <param name="load_weight" value="8.0"/>
     <param name="free_wait_time" value="20.0"/>
-    <param name="global_timeout" value="900.0"/>
+    <param name="global_timeout" value="$(arg global_timeout)"/>
     <param name="stagnation_time" value="180.0"/>
     <param name="task_max_age" value="150.0"/>
     <param name="partition_mode" value="$(arg partition_mode)"/>
@@ -82,6 +86,8 @@
     <param name="recovery_grace" value="$(arg recovery_grace)"/>
     <param name="recovery_timeout" value="$(arg recovery_timeout)"/>
     <param name="target_search_enabled" value="$(arg target_search_enabled)"/>
+    <param name="target/multi_target_mode" value="$(arg multi_target_mode)"/>
+    <param name="target/expected_marker_count" value="$(arg expected_marker_count)"/>
     <param name="target/stop_on_confirm" value="$(arg target_stop_on_confirm)"/>
     <param name="target/confirm_frames" value="$(arg target_confirm_frames)"/>
     <param name="target/confirm_window" value="$(arg target_confirm_window)"/>
@@ -208,6 +214,7 @@
       <arg name="target_x" value="$(arg target_x)"/>
       <arg name="target_y" value="$(arg target_y)"/>
       <arg name="target_z" value="$(arg target_z)"/>
+      <arg name="target_positions" value="$(arg target_positions)"/>
       <arg name="max_range" value="$(arg target_sensor_max_range)"/>
       <arg name="base_detection_probability" value="$(arg target_detection_probability)"/>
       <arg name="position_noise" value="$(arg target_position_noise)"/>

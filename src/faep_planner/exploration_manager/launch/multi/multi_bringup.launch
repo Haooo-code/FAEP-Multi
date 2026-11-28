@@ -9,6 +9,9 @@
        启动后向 /drone{1,2,3}/move_base_simple/goal 各发一个 PoseStamped 触发探索 -->
 
   <arg name="map_file" default="$(find map_generator)/resource/office.pcd"/>
+  <arg name="map_size_x" default="50.0"/>
+  <arg name="map_size_y" default="50.0"/>
+  <arg name="map_size_z" default="10.0"/>
 
   <arg name="box_x_min" default="-8.0"/>
   <arg name="box_y_min" default="-15.0"/>
@@ -40,6 +43,11 @@
   <arg name="target_x" default="5.0"/>
   <arg name="target_y" default="5.0"/>
   <arg name="target_z" default="1.0"/>
+  <arg name="target_positions" default=""/>
+  <arg name="multi_target_mode" default="false"/>
+  <!-- 已知任务标记数量时可提前收尾，0 表示未知。 -->
+  <arg name="expected_marker_count" default="0"/>
+  <arg name="global_timeout" default="900.0"/>
   <arg name="target_prior_x" default="5.0"/>
   <arg name="target_prior_y" default="5.0"/>
   <arg name="target_prior_z" default="1.0"/>
@@ -75,6 +83,9 @@
   </include>
 
   <include file="$(find exploration_manager)/launch/multi/multi_explore.launch">
+    <arg name="map_size_x" value="$(arg map_size_x)"/>
+    <arg name="map_size_y" value="$(arg map_size_y)"/>
+    <arg name="map_size_z" value="$(arg map_size_z)"/>
     <arg name="use_coord" value="$(arg use_coord)"/>
     <arg name="partition_mode" value="$(arg partition_mode)"/>
     <arg name="equal_area_mode" value="$(arg equal_area_mode)"/>
@@ -88,6 +99,10 @@
     <arg name="target_x" value="$(arg target_x)"/>
     <arg name="target_y" value="$(arg target_y)"/>
     <arg name="target_z" value="$(arg target_z)"/>
+    <arg name="target_positions" value="$(arg target_positions)"/>
+    <arg name="multi_target_mode" value="$(arg multi_target_mode)"/>
+    <arg name="expected_marker_count" value="$(arg expected_marker_count)"/>
+    <arg name="global_timeout" value="$(arg global_timeout)"/>
     <arg name="target_prior_x" value="$(arg target_prior_x)"/>
     <arg name="target_prior_y" value="$(arg target_prior_y)"/>
     <arg name="target_prior_z" value="$(arg target_prior_z)"/>

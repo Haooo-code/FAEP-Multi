@@ -112,6 +112,8 @@ public:
     // v3.0：目标触发式探索。默认为关闭，保证既有 A/B/C 实验行为不变。
     nh_.param("target_search_enabled", target_search_enabled_, false);
     nh_.param("target/stop_on_confirm", target_stop_on_confirm_, true);
+    nh_.param("target/multi_target_mode", multi_target_mode_, false);
+    nh_.param("target/expected_marker_count", expected_marker_count_, 0);
     nh_.param("target/confirm_frames", target_confirm_frames_, 3);
     nh_.param("target/confirm_window", target_confirm_window_, 2.0);
     nh_.param("target/high_confidence", target_high_confidence_, 0.80);
@@ -146,7 +148,7 @@ public:
     pub_halt_ = nh_.advertise<std_msgs::Bool>("/coord/halt", 10, true);
     sub_start_ = nh_.subscribe("/coord/start", 10, &Coordinator::startCallback, this);
     sub_target_detection_ =
-        nh_.subscribe("/target/detection", 30, &Coordinator::targetDetectionCallback, this);
+        nh_.subscribe("/target/detection", 256, &Coordinator::targetDetectionCallback, this);
     pub_target_status_ =
         nh_.advertise<coord_msgs::TargetStatus>("/target/status", 10, true);
     pub_target_marker_ =
@@ -213,6 +215,18 @@ private:
   // v3.0 目标搜索状态
   bool target_search_enabled_ = false;
   bool target_stop_on_confirm_ = true;
+  bool multi_target_mode_ = false;
+  bool target_mission_started_ = false;
+  int expected_marker_count_ = 0;
+  std::vector<Eigen::Vector3d> confirmed_target_positions_;
+  struct MultiTargetTrack
+  {
+    Eigen::Vector3d position = Eigen::Vector3d::Zero();
+    ros::Time last_seen;
+    std::vector<std::deque<TargetSample> > samples;
+    std::vector<ros::Time> last_frame_stamps;
+  };
+  std::vector<MultiTargetTrack> multi_target_tracks_;
   int target_confirm_frames_ = 3;
   int target_verification_sources_ = 2;
   double target_confirm_window_ = 2.0;
@@ -426,7 +440,10 @@ private:
     marker.header.frame_id = "world";
     marker.header.stamp = ros::Time::now();
     marker.ns = "target_search";
-    marker.id = 0;
+    // 已确认目标保留独立标记，候选标记沿用 0 号以便实时刷新。
+    marker.id = state == coord_msgs::TargetStatus::CONFIRMED && multi_target_mode_
+                    ? static_cast<int>(confirmed_target_positions_.size())
+                    : 0;
     marker.type = state == coord_msgs::TargetStatus::CONFIRMED
                       ? visualization_msgs::Marker::CYLINDER
                       : visualization_msgs::Marker::SPHERE;
@@ -444,7 +461,7 @@ private:
     marker.color.a = 0.85f;
     marker.lifetime =
         state == coord_msgs::TargetStatus::CONFIRMED ? ros::Duration(0.0) : ros::Duration(2.0);
-    marker.text = "person candidate from drone" + std::to_string(source_id) +
+    marker.text = "marker from drone" + std::to_string(source_id) +
                   " conf=" + std::to_string(confidence);
     pub_target_marker_.publish(marker);
   }
@@ -462,9 +479,23 @@ private:
     ROS_WARN("[target] CONFIRMED source=drone%d confidence=%.2f position=(%.2f, %.2f, %.2f) reason=%s",
              source_id, confidence, position.x(), position.y(), position.z(), reason.c_str());
     publishTargetStatus(target_state_, confidence, source_id, position, reason);
+    if (multi_target_mode_)
+      confirmed_target_positions_.push_back(position);
     publishTargetMarker(target_state_, source_id, position, confidence);
-    if (target_stop_on_confirm_)
+    if (target_stop_on_confirm_ && !multi_target_mode_)
       halt("target confirmed by drone" + std::to_string(source_id));
+    else if (multi_target_mode_)
+    {
+      ROS_INFO("[target] multi-target count=%zu", confirmed_target_positions_.size());
+      if (expected_marker_count_ > 0 &&
+          confirmed_target_positions_.size() >= static_cast<size_t>(expected_marker_count_))
+      {
+        halt("expected marker count reached");
+        return;
+      }
+      target_confirmed_ = false;
+      target_state_ = coord_msgs::TargetStatus::SEARCHING;
+    }
     else
       ROS_WARN("[target] stop-on-confirm disabled for ablation; continue exploration");
   }
@@ -488,13 +519,129 @@ private:
     return best_id;
   }
 
+  void processMultiTargetDetection(const coord_msgs::TargetDetectionConstPtr &msg,
+                                   const ros::Time &now, const Eigen::Vector3d &detected)
+  {
+    if (!detected.allFinite() || !std::isfinite(msg->confidence) ||
+        msg->confidence < target_low_confidence_ || msg->confidence > 1.0)
+      return;
+    // 模拟标记的位置噪声较小，使用较窄的关联半径区分相邻标记。
+    const double radius = std::min(0.60, target_position_tolerance_);
+    for (const auto &confirmed : confirmed_target_positions_)
+      if ((detected - confirmed).norm() <= radius)
+        return;
+
+    // 每个待核验标记独立累计证据，避免同时出现的标记互相覆盖。
+    multi_target_tracks_.erase(
+        std::remove_if(multi_target_tracks_.begin(), multi_target_tracks_.end(),
+                       [&](const MultiTargetTrack &track) {
+                         return (now - track.last_seen).toSec() > target_verification_timeout_;
+                       }),
+        multi_target_tracks_.end());
+    size_t index = multi_target_tracks_.size();
+    double nearest_distance = radius;
+    for (size_t i = 0; i < multi_target_tracks_.size(); ++i)
+    {
+      const double distance = (detected - multi_target_tracks_[i].position).norm();
+      if (distance <= nearest_distance)
+      {
+        index = i;
+        nearest_distance = distance;
+      }
+    }
+    if (index == multi_target_tracks_.size())
+    {
+      if (multi_target_tracks_.size() >= 64)
+        multi_target_tracks_.erase(multi_target_tracks_.begin());
+      MultiTargetTrack track;
+      track.position = detected;
+      track.samples.resize(drone_num_);
+      track.last_frame_stamps.resize(drone_num_);
+      multi_target_tracks_.push_back(track);
+      index = multi_target_tracks_.size() - 1;
+    }
+    MultiTargetTrack &track = multi_target_tracks_[index];
+    const int source_index = static_cast<int>(msg->source_id) - 1;
+    const ros::Time frame_stamp = msg->header.stamp.isZero() ? now : msg->header.stamp;
+    if (frame_stamp <= track.last_frame_stamps[source_index])
+      return;
+    track.last_frame_stamps[source_index] = frame_stamp;
+    track.last_seen = now;
+    auto &source_samples = track.samples[source_index];
+    source_samples.push_back(TargetSample{now, msg->confidence, detected});
+    if (source_samples.size() > 64)
+      source_samples.pop_front();
+
+    // 同一架机可用连续中等置信度的观测补足证据，多架机的独立观测也可互相佐证。
+    const double evidence_window = std::max(target_confirm_window_,
+        std::min(8.0, target_verification_timeout_));
+    const double medium_threshold = std::max(0.62, target_low_confidence_);
+    const double mean_threshold = std::max(0.68, medium_threshold);
+    const int min_frames = std::max(2, target_confirm_frames_);
+    int supporting_sources = 0;
+    int supporting_frames = 0;
+    bool fast_ready = false;
+    bool sustained_ready = false;
+    float best_confidence = 0.0f;
+    Eigen::Vector3d weighted_sum = Eigen::Vector3d::Zero();
+    double weight_sum = 0.0;
+    for (int i = 0; i < drone_num_; ++i)
+    {
+      auto &queue = track.samples[i];
+      while (!queue.empty() && (now - queue.front().stamp).toSec() > evidence_window)
+        queue.pop_front();
+      int recent_frames = 0;
+      int medium_frames = 0;
+      double recent_peak = 0.0;
+      double medium_sum = 0.0;
+      for (const auto &sample : queue)
+      {
+        if ((now - sample.stamp).toSec() <= target_confirm_window_)
+        {
+          ++recent_frames;
+          recent_peak = std::max(recent_peak, static_cast<double>(sample.confidence));
+        }
+        if (sample.confidence >= medium_threshold)
+        {
+          ++medium_frames;
+          medium_sum += sample.confidence;
+        }
+        best_confidence = std::max(best_confidence, sample.confidence);
+        const double weight = std::max(0.05, static_cast<double>(sample.confidence));
+        weighted_sum += weight * sample.position;
+        weight_sum += weight;
+      }
+      fast_ready |= recent_frames >= min_frames && recent_peak >= target_high_confidence_;
+      sustained_ready |= medium_frames >= min_frames + 1 &&
+                         medium_sum >= medium_frames * mean_threshold;
+      supporting_sources += (medium_frames > 0);
+      supporting_frames += medium_frames;
+    }
+    if (weight_sum > 0.0)
+      track.position = weighted_sum / weight_sum;
+    publishTargetMarker(coord_msgs::TargetStatus::CANDIDATE, msg->source_id,
+                        track.position, best_confidence);
+    const bool cross_ready = supporting_sources >= std::max(2, target_verification_sources_) &&
+                             supporting_frames >= min_frames;
+    if (!fast_ready && !sustained_ready && !cross_ready)
+      return;
+    const Eigen::Vector3d position = track.position;
+    multi_target_tracks_.erase(multi_target_tracks_.begin() + index);
+    const char *reason = "cross-view confirmation";
+    if (fast_ready)
+      reason = "multi-frame confirmation";
+    else if (sustained_ready)
+      reason = "sustained marker evidence";
+    confirmTarget(msg->source_id, position, best_confidence, reason);
+  }
+
   void targetDetectionCallback(const coord_msgs::TargetDetectionConstPtr &msg)
   {
     if (!target_search_enabled_ || halted_ || target_confirmed_)
       return;
     // 任务未真正开始前不接收检测。否则飞机尚在 WAIT_TRIGGER 时可能先看到目标，
     // 协调器也还没有完整的在线飞机列表，容易产生无效复核机编号和启动期误确认。
-    if (!any_drone_ever_explored_)
+    if (!any_drone_ever_explored_ && !(multi_target_mode_ && target_mission_started_))
       return;
     if (msg->source_id == 0 || msg->source_id > drone_num_)
       return;
@@ -506,6 +653,11 @@ private:
 
     const int source_index = static_cast<int>(msg->source_id) - 1;
     const Eigen::Vector3d detected(msg->position.x, msg->position.y, msg->position.z);
+    if (multi_target_mode_)
+    {
+      processMultiTargetDetection(msg, now, detected);
+      return;
+    }
     if (target_state_ != coord_msgs::TargetStatus::SEARCHING &&
         (detected - target_position_).norm() > target_position_tolerance_)
     {
@@ -694,10 +846,14 @@ private:
 
   void startCallback(const std_msgs::BoolConstPtr &msg)
   {
-    (void)msg;
+    if (!msg->data)
+      return;
+    target_mission_started_ = true;
     start_time_ = ros::Time::now();
     halted_ = false;
     resetTargetSearch();
+    confirmed_target_positions_.clear();
+    multi_target_tracks_.clear();
     ROS_INFO("[coord] start signal received");
   }
 
@@ -726,6 +882,11 @@ private:
     if (halted_)
       return;
     ros::Time now = ros::Time::now();
+    if (global_timeout_ > 0.0 && (now - start_time_).toSec() >= global_timeout_)
+    {
+      halt("global timeout");
+      return;
+    }
     updateTargetVerifier(now);
     updateTargetTimeout(now);
     initSectorsIfNeeded(now);
@@ -1052,8 +1213,6 @@ private:
         halt("stagnation: task pool unchanged for >" + std::to_string(int(stagnation_time_)) + "s");
       else if (degraded_mode_ && (now - degraded_since_).toSec() > recovery_timeout_)
         halt("degraded recovery timeout (coverage may be incomplete)");
-      else if ((now - start_time_).toSec() > global_timeout_)
-        halt("global timeout");
     }
   }
 
@@ -1107,7 +1266,13 @@ private:
   {
     if (halted_)
       return;
-    if (target_search_enabled_ && !target_confirmed_)
+    if (target_search_enabled_ && multi_target_mode_ && !confirmed_target_positions_.empty())
+      publishTargetStatus(coord_msgs::TargetStatus::CONFIRMED, target_confidence_,
+                          target_source_id_, target_position_,
+                          "search ended; confirmed markers=" +
+                              std::to_string(confirmed_target_positions_.size()) +
+                              "; reason=" + reason);
+    if (target_search_enabled_ && !target_confirmed_ && confirmed_target_positions_.empty())
     {
       target_state_ = coord_msgs::TargetStatus::NOT_FOUND;
       publishTargetStatus(target_state_, target_confidence_, target_source_id_, target_position_,

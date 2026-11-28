@@ -4,6 +4,7 @@
   <arg name="target_x" default="5.0"/>
   <arg name="target_y" default="5.0"/>
   <arg name="target_z" default="1.0"/>
+  <arg name="target_positions" default=""/>
   <arg name="max_range" default="7.0"/>
   <arg name="base_detection_probability" default="0.92"/>
   <arg name="position_noise" default="0.08"/>
@@ -24,6 +25,7 @@
       <param name="target_x" value="$(arg target_x)"/>
       <param name="target_y" value="$(arg target_y)"/>
       <param name="target_z" value="$(arg target_z)"/>
+      <param name="target_positions" value="$(arg target_positions)"/>
       <param name="camera/fx" value="$(arg fx)"/>
       <param name="camera/fy" value="$(arg fy)"/>
       <param name="camera/cx" value="$(arg cx)"/>
@@ -46,6 +48,7 @@
       <param name="target_x" value="$(arg target_x)"/>
       <param name="target_y" value="$(arg target_y)"/>
       <param name="target_z" value="$(arg target_z)"/>
+      <param name="target_positions" value="$(arg target_positions)"/>
       <param name="camera/fx" value="$(arg fx)"/>
       <param name="camera/fy" value="$(arg fy)"/>
       <param name="camera/cx" value="$(arg cx)"/>
@@ -68,6 +71,7 @@
       <param name="target_x" value="$(arg target_x)"/>
       <param name="target_y" value="$(arg target_y)"/>
       <param name="target_z" value="$(arg target_z)"/>
+      <param name="target_positions" value="$(arg target_positions)"/>
       <param name="camera/fx" value="$(arg fx)"/>
       <param name="camera/fy" value="$(arg fy)"/>
       <param name="camera/cx" value="$(arg cx)"/>
