@@ -1,0 +1,1747 @@
+{
+  "reproduction": {
+    "原全量扫描": {
+      "termination": "到达步数上限",
+      "step": 6,
+      "confirmed": [
+        "文具-00",
+        "文具-01",
+        "文具-02",
+        "文具-03",
+        "文具-04"
+      ],
+      "missing": [],
+      "events": [
+        {
+          "event": "开始盘点",
+          "step": 0,
+          "expected": 5,
+          "budget": 6,
+          "full_audit": true
+        },
+        {
+          "event": "确认卡片",
+          "step": 1,
+          "card": "文具-00",
+          "remaining": 4
+        },
+        {
+          "event": "确认卡片",
+          "step": 2,
+          "card": "文具-01",
+          "remaining": 3
+        },
+        {
+          "event": "确认卡片",
+          "step": 3,
+          "card": "文具-02",
+          "remaining": 2
+        },
+        {
+          "event": "确认卡片",
+          "step": 4,
+          "card": "文具-03",
+          "remaining": 1
+        },
+        {
+          "event": "确认卡片",
+          "step": 5,
+          "card": "文具-04",
+          "remaining": 0
+        },
+        {
+          "event": "清单已找齐",
+          "step": 5
+        },
+        {
+          "event": "盘点结束",
+          "step": 6,
+          "reason": "到达步数上限",
+          "confirmed": 5,
+          "missing": [],
+          "unchecked_drawers": 2
+        }
+      ]
+    },
+    "清单收尾": {
+      "termination": "清单完成",
+      "step": 5,
+      "confirmed": [
+        "文具-00",
+        "文具-01",
+        "文具-02",
+        "文具-03",
+        "文具-04"
+      ],
+      "missing": [],
+      "events": [
+        {
+          "event": "开始盘点",
+          "step": 0,
+          "expected": 5,
+          "budget": 6,
+          "full_audit": false
+        },
+        {
+          "event": "确认卡片",
+          "step": 1,
+          "card": "文具-00",
+          "remaining": 4
+        },
+        {
+          "event": "确认卡片",
+          "step": 2,
+          "card": "文具-01",
+          "remaining": 3
+        },
+        {
+          "event": "确认卡片",
+          "step": 3,
+          "card": "文具-02",
+          "remaining": 2
+        },
+        {
+          "event": "确认卡片",
+          "step": 4,
+          "card": "文具-03",
+          "remaining": 1
+        },
+        {
+          "event": "确认卡片",
+          "step": 5,
+          "card": "文具-04",
+          "remaining": 0
+        },
+        {
+          "event": "清单已找齐",
+          "step": 5
+        },
+        {
+          "event": "盘点结束",
+          "step": 5,
+          "reason": "清单完成",
+          "confirmed": 5,
+          "missing": [],
+          "unchecked_drawers": 3
+        }
+      ]
+    }
+  },
+  "strategy_budget": 15,
+  "strategy_summary": {
+    "按抽屉顺序": {
+      "rounds": 100,
+      "all_found": 1,
+      "mean_confirmed": 1.11,
+      "mean_checks": 14.99
+    },
+    "先查文具类别": {
+      "rounds": 100,
+      "all_found": 25,
+      "mean_confirmed": 3.81,
+      "mean_checks": 14.67
+    }
+  },
+  "strategy_runs": [
+    {
+      "seed": 0,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 0,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 1,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 1,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 2,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 2,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 3,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 3,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 4,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 4,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 5,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 5,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 6,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 6,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 7,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 7,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 8,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 8,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 9,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 9,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 10,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 10,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 11,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 11,
+      "strategy": "先查文具类别",
+      "step": 14,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 12,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 12,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 13,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 13,
+      "strategy": "先查文具类别",
+      "step": 14,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 14,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 14,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 15,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 15,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 16,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 16,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 17,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 17,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 18,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 18,
+      "strategy": "先查文具类别",
+      "step": 10,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 19,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 19,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 20,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 20,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 21,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 21,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 22,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 22,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 23,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 23,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 24,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 24,
+      "strategy": "先查文具类别",
+      "step": 13,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 25,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 25,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 26,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 26,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 27,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 27,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 28,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 28,
+      "strategy": "先查文具类别",
+      "step": 12,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 29,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 29,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 30,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 30,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 31,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 31,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 32,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 32,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 33,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 33,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 34,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 34,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 35,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 35,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 36,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 36,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 37,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 37,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 38,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 38,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 39,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 39,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 40,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 40,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 41,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 41,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 42,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 42,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 43,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 43,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 44,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 44,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 45,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 45,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 46,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 46,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 47,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 47,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 48,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 48,
+      "strategy": "先查文具类别",
+      "step": 12,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 49,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 49,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 50,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 50,
+      "strategy": "先查文具类别",
+      "step": 13,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 51,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 51,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 52,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 52,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 53,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 53,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 54,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 54,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 55,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 55,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 56,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 56,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 57,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 57,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 58,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 58,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 59,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 59,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 60,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 60,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 61,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 61,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 62,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 62,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 63,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 63,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 64,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 64,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 65,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 65,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 66,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 66,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 67,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 67,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 68,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 68,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 69,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 69,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 70,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 70,
+      "strategy": "先查文具类别",
+      "step": 13,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 71,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 71,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 72,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 72,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 73,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 73,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 74,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 74,
+      "strategy": "先查文具类别",
+      "step": 14,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 75,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 75,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 76,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 76,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 77,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 77,
+      "strategy": "先查文具类别",
+      "step": 14,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 78,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 78,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 79,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 79,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 80,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 80,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 81,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 81,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 82,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 82,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 83,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 83,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 84,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 84,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 85,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 85,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 86,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 86,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 87,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 87,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 88,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 88,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 89,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 89,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 90,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 90,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 91,
+      "strategy": "按抽屉顺序",
+      "step": 14,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 91,
+      "strategy": "先查文具类别",
+      "step": 9,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 92,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 92,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 93,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 0,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 93,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    },
+    {
+      "seed": 94,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 94,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 4,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 95,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 95,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 96,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 96,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 3,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 97,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 97,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 98,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 1,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 98,
+      "strategy": "先查文具类别",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 99,
+      "strategy": "按抽屉顺序",
+      "step": 15,
+      "confirmed": 2,
+      "all_found": false,
+      "termination": "到达步数上限"
+    },
+    {
+      "seed": 99,
+      "strategy": "先查文具类别",
+      "step": 9,
+      "confirmed": 5,
+      "all_found": true,
+      "termination": "清单完成"
+    }
+  ]
+}
