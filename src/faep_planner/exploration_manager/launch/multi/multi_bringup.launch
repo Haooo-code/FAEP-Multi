@@ -1,0 +1,142 @@
+<launch>
+  <!-- FAEP 多机扩展 —— 总入口：三机仿真 + 三机算法（+ 可选协调器）
+       用法：
+         roslaunch exploration_manager multi_bringup.launch                          # B 组（独立）
+         roslaunch exploration_manager multi_bringup.launch use_coord:=true          # C 组（协同）
+         roslaunch exploration_manager multi_bringup.launch map_file:=/path/big_map.pcd \
+           box_x_min:=-20 box_y_min:=-20 box_x_max:=20 box_y_max:=20 \
+           d1_x:=-15 d1_y:=-15 d2_x:=15 d2_y:=-15 d3_x:=0 d3_y:=15                  # 大场景示例
+       启动后向 /drone{1,2,3}/move_base_simple/goal 各发一个 PoseStamped 触发探索 -->
+
+  <arg name="map_file" default="$(find map_generator)/resource/office.pcd"/>
+  <arg name="map_size_x" default="50.0"/>
+  <arg name="map_size_y" default="50.0"/>
+  <arg name="map_size_z" default="10.0"/>
+
+  <arg name="box_x_min" default="-8.0"/>
+  <arg name="box_y_min" default="-15.0"/>
+  <arg name="box_z_min" default="-0.1"/>
+  <arg name="box_x_max" default="8.0"/>
+  <arg name="box_y_max" default="15.0"/>
+  <arg name="box_z_max" default="2.0"/>
+
+  <arg name="d1_x" default="-6.0"/> <arg name="d1_y" default="0.0"/>  <arg name="d1_z" default="1.0"/>
+  <arg name="d2_x" default="6.0"/>  <arg name="d2_y" default="2.0"/>  <arg name="d2_z" default="1.4"/>
+  <arg name="d3_x" default="0.0"/>  <arg name="d3_y" default="10.0"/> <arg name="d3_z" default="1.8"/>
+
+  <!-- use_coord=true：启动协调器 + 各机接受任务分配（C 组）；false：三机独立探索（B 组） -->
+  <arg name="use_coord" default="false"/>
+  <!-- v2.0：空间分区（每机只探自己扇区），需配合 use_coord:=true -->
+  <arg name="partition_mode" default="false"/>
+  <!-- v2.1：等面积分区（显式分界），需配合 partition_mode:=true -->
+  <arg name="equal_area_mode" default="false"/>
+  <arg name="sector_axis" default="-1"/>
+  <arg name="sector_bounds" default=""/>
+  <arg name="recovery_grace" default="20.0"/>
+  <arg name="recovery_timeout" default="150.0"/>
+
+  <!-- v3.0 目标搜索：默认关闭；开启后目标精确位置只用于模拟感知，不作为规划输入 -->
+  <arg name="target_search_enabled" default="false"/>
+  <!-- 消融开关：正式运行保持 true -->
+  <arg name="target_prior_enabled" default="true"/>
+  <arg name="target_present" default="true"/>
+  <arg name="target_x" default="5.0"/>
+  <arg name="target_y" default="5.0"/>
+  <arg name="target_z" default="1.0"/>
+  <arg name="target_positions" default=""/>
+  <arg name="multi_target_mode" default="false"/>
+  <!-- 已知任务标记数量时可提前收尾，0 表示未知。 -->
+  <arg name="expected_marker_count" default="0"/>
+  <arg name="global_timeout" default="900.0"/>
+  <arg name="target_prior_x" default="5.0"/>
+  <arg name="target_prior_y" default="5.0"/>
+  <arg name="target_prior_z" default="1.0"/>
+  <arg name="target_prior_radius" default="3.0"/>
+  <arg name="target_prior_growth" default="0.12"/>
+  <arg name="target_prior_max_radius" default="10.0"/>
+  <arg name="target_sensor_max_range" default="7.0"/>
+  <arg name="target_detection_probability" default="0.92"/>
+  <arg name="target_position_noise" default="0.08"/>
+  <arg name="target_confidence_noise" default="0.03"/>
+  <arg name="target_confirm_frames" default="3"/>
+  <arg name="target_confirm_window" default="2.5"/>
+  <arg name="target_high_confidence" default="0.80"/>
+  <arg name="target_low_confidence" default="0.45"/>
+  <arg name="target_verification_sources" default="2"/>
+  <arg name="target_verification_timeout" default="20.0"/>
+  <arg name="target_verifier_switch_timeout" default="10.0"/>
+  <arg name="target_position_tolerance" default="1.5"/>
+  <!-- 消融开关：false 表示确认后仍继续探索，正式运行保持 true -->
+  <arg name="target_stop_on_confirm" default="true"/>
+
+  <include file="$(find exploration_manager)/launch/multi/multi_sim.launch">
+    <arg name="map_file" value="$(arg map_file)"/>
+    <arg name="d1_x" value="$(arg d1_x)"/>
+    <arg name="d1_y" value="$(arg d1_y)"/>
+    <arg name="d1_z" value="$(arg d1_z)"/>
+    <arg name="d2_x" value="$(arg d2_x)"/>
+    <arg name="d2_y" value="$(arg d2_y)"/>
+    <arg name="d2_z" value="$(arg d2_z)"/>
+    <arg name="d3_x" value="$(arg d3_x)"/>
+    <arg name="d3_y" value="$(arg d3_y)"/>
+    <arg name="d3_z" value="$(arg d3_z)"/>
+  </include>
+
+  <include file="$(find exploration_manager)/launch/multi/multi_explore.launch">
+    <arg name="map_size_x" value="$(arg map_size_x)"/>
+    <arg name="map_size_y" value="$(arg map_size_y)"/>
+    <arg name="map_size_z" value="$(arg map_size_z)"/>
+    <arg name="use_coord" value="$(arg use_coord)"/>
+    <arg name="partition_mode" value="$(arg partition_mode)"/>
+    <arg name="equal_area_mode" value="$(arg equal_area_mode)"/>
+    <arg name="sector_axis" value="$(arg sector_axis)"/>
+    <arg name="sector_bounds" value="$(arg sector_bounds)"/>
+    <arg name="recovery_grace" value="$(arg recovery_grace)"/>
+    <arg name="recovery_timeout" value="$(arg recovery_timeout)"/>
+    <arg name="target_search_enabled" value="$(arg target_search_enabled)"/>
+    <arg name="target_prior_enabled" value="$(arg target_prior_enabled)"/>
+    <arg name="target_present" value="$(arg target_present)"/>
+    <arg name="target_x" value="$(arg target_x)"/>
+    <arg name="target_y" value="$(arg target_y)"/>
+    <arg name="target_z" value="$(arg target_z)"/>
+    <arg name="target_positions" value="$(arg target_positions)"/>
+    <arg name="multi_target_mode" value="$(arg multi_target_mode)"/>
+    <arg name="expected_marker_count" value="$(arg expected_marker_count)"/>
+    <arg name="global_timeout" value="$(arg global_timeout)"/>
+    <arg name="target_prior_x" value="$(arg target_prior_x)"/>
+    <arg name="target_prior_y" value="$(arg target_prior_y)"/>
+    <arg name="target_prior_z" value="$(arg target_prior_z)"/>
+    <arg name="target_prior_radius" value="$(arg target_prior_radius)"/>
+    <arg name="target_prior_growth" value="$(arg target_prior_growth)"/>
+    <arg name="target_prior_max_radius" value="$(arg target_prior_max_radius)"/>
+    <arg name="target_sensor_max_range" value="$(arg target_sensor_max_range)"/>
+    <arg name="target_detection_probability" value="$(arg target_detection_probability)"/>
+    <arg name="target_position_noise" value="$(arg target_position_noise)"/>
+    <arg name="target_confidence_noise" value="$(arg target_confidence_noise)"/>
+    <arg name="target_confirm_frames" value="$(arg target_confirm_frames)"/>
+    <arg name="target_confirm_window" value="$(arg target_confirm_window)"/>
+    <arg name="target_high_confidence" value="$(arg target_high_confidence)"/>
+    <arg name="target_low_confidence" value="$(arg target_low_confidence)"/>
+    <arg name="target_verification_sources" value="$(arg target_verification_sources)"/>
+    <arg name="target_verification_timeout" value="$(arg target_verification_timeout)"/>
+    <arg name="target_verifier_switch_timeout" value="$(arg target_verifier_switch_timeout)"/>
+    <arg name="target_position_tolerance" value="$(arg target_position_tolerance)"/>
+    <arg name="target_stop_on_confirm" value="$(arg target_stop_on_confirm)"/>
+    <arg name="box_x_min" value="$(arg box_x_min)"/>
+    <arg name="box_y_min" value="$(arg box_y_min)"/>
+    <arg name="box_z_min" value="$(arg box_z_min)"/>
+    <arg name="box_x_max" value="$(arg box_x_max)"/>
+    <arg name="box_y_max" value="$(arg box_y_max)"/>
+    <arg name="box_z_max" value="$(arg box_z_max)"/>
+    <arg name="d1_x" value="$(arg d1_x)"/>
+    <arg name="d1_y" value="$(arg d1_y)"/>
+    <arg name="d1_z" value="$(arg d1_z)"/>
+    <arg name="d2_x" value="$(arg d2_x)"/>
+    <arg name="d2_y" value="$(arg d2_y)"/>
+    <arg name="d2_z" value="$(arg d2_z)"/>
+    <arg name="d3_x" value="$(arg d3_x)"/>
+    <arg name="d3_y" value="$(arg d3_y)"/>
+    <arg name="d3_z" value="$(arg d3_z)"/>
+  </include>
+
+</launch>

@@ -1,0 +1,249 @@
+{
+  "scene": "courtyard_natural",
+  "trial": "density_repeats_20261128/round2/10",
+  "status": "deadline_halt",
+  "truth": [
+    [
+      -8,
+      -2,
+      1
+    ],
+    [
+      6,
+      -2,
+      1
+    ],
+    [
+      -6,
+      5,
+      1
+    ],
+    [
+      7,
+      5,
+      1
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      -11.15,
+      -7.65,
+      1.0
+    ],
+    [
+      -3.15,
+      8.85,
+      1.0
+    ],
+    [
+      -12.65,
+      2.35,
+      1.0
+    ],
+    [
+      -1.15,
+      -6.65,
+      1.0
+    ],
+    [
+      10.35,
+      11.35,
+      1.0
+    ]
+  ],
+  "known_count": true,
+  "marker_count": 10,
+  "seed_offset": 100000,
+  "sensing_random_seeds": [
+    107919,
+    115838,
+    123757
+  ],
+  "matching_radius_m": 0.75,
+  "matched": 9,
+  "missed": 1,
+  "misses": [
+    5
+  ],
+  "unmatched_confirmations": 0,
+  "matched_events": {
+    "1": [
+      0,
+      0.09316224476412698
+    ],
+    "2": [
+      1,
+      0.03424048945956292
+    ],
+    "7": [
+      2,
+      0.0694826504230447
+    ],
+    "8": [
+      3,
+      0.02825879780551235
+    ],
+    "3": [
+      4,
+      0.09221881196116635
+    ],
+    "9": [
+      5,
+      0.05599624871564823
+    ],
+    "4": [
+      6,
+      0.03411992404055108
+    ],
+    "6": [
+      7,
+      0.044344646446840705
+    ],
+    "10": [
+      8,
+      0.06466719574187099
+    ]
+  },
+  "recall": 0.9,
+  "miss_rate": 0.1,
+  "map_sha256": "7a43718d478bd42a13e37cba114ecbcaddce2fc24ac4b78ad9c39f920a6372cd",
+  "deadline_s": 235.0,
+  "mission_end_s": 235.311,
+  "launch_exit": 0,
+  "launch_to_exit_s": 259.945,
+  "cloud_points": 223810,
+  "states": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+  },
+  "finish_after_halt": {
+    "1": 235.108,
+    "2": 235.112,
+    "3": 235.225
+  },
+  "confirmations": [
+    {
+      "time": 3.243,
+      "source": 1,
+      "confidence": 0.881801426410675,
+      "position": [
+        -8.084027896618379,
+        -2.008670477024853,
+        1.0392853569099696
+      ],
+      "reason": "multi-frame confirmation"
+    },
+    {
+      "time": 5.552,
+      "source": 2,
+      "confidence": 0.8331313133239746,
+      "position": [
+        6.001905128634764,
+        -1.9914691258286648,
+        1.033105978148792
+      ],
+      "reason": "multi-frame confirmation"
+    },
+    {
+      "time": 5.595,
+      "source": 3,
+      "confidence": 0.789467453956604,
+      "position": [
+        -3.1538702428529777,
+        8.901681232761774,
+        0.9537192252626073
+      ],
+      "reason": "sustained marker evidence"
+    },
+    {
+      "time": 26.243,
+      "source": 1,
+      "confidence": 0.7353991270065308,
+      "position": [
+        -12.626522611287418,
+        2.3512985333887393,
+        0.9843256360993662
+      ],
+      "reason": "sustained marker evidence"
+    },
+    {
+      "time": 98.993,
+      "source": 3,
+      "confidence": 0.7776296734809875,
+      "position": [
+        -6.017366192185677,
+        4.971667470166101,
+        1.0860232085062531
+      ],
+      "reason": "sustained marker evidence"
+    },
+    {
+      "time": 142.592,
+      "source": 3,
+      "confidence": 0.7503946423530579,
+      "position": [
+        -1.1012431553507005,
+        -6.622520269944799,
+        0.998207123495032
+      ],
+      "reason": "sustained marker evidence"
+    },
+    {
+      "time": 159.154,
+      "source": 2,
+      "confidence": 0.7292007207870483,
+      "position": [
+        7.016794169761619,
+        5.0293748624134045,
+        0.9956133684056607
+      ],
+      "reason": "sustained marker evidence"
+    },
+    {
+      "time": 160.039,
+      "source": 1,
+      "confidence": 0.8266979455947876,
+      "position": [
+        -11.130015640218597,
+        -7.677687451651148,
+        0.9717072791395372
+      ],
+      "reason": "multi-frame confirmation"
+    },
+    {
+      "time": 167.153,
+      "source": 2,
+      "confidence": 0.7432712316513062,
+      "position": [
+        10.316359277702869,
+        11.404912043878662,
+        0.9940995385339232
+      ],
+      "reason": "sustained marker evidence"
+    }
+  ],
+  "halt": 235.018,
+  "earliest_detection": [
+    2.837,
+    4.751,
+    5.39,
+    10.992,
+    6.995,
+    7.236,
+    4.39,
+    23.24,
+    135.79,
+    165.552
+  ],
+  "checks": [],
+  "reason": "global timeout",
+  "receipts": {
+    "2": 235.04,
+    "1": 235.04,
+    "3": 235.086
+  }
+}

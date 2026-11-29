@@ -1,0 +1,8 @@
+交付包验证记录
+
+2026-11-29
+环境：Ubuntu 20.04 / WSL2、Linux x86_64、ROS Noetic。
+核心程序从独立解压目录加载。ROS 能定位 coordinator、target_search 和 coord_msgs。
+两个可执行文件的动态依赖检查未发现缺失库，也未发现 LKH 依赖。
+test_marker_evidence.py 通过：重复帧去重、相邻标记关联、单机多帧与多机交叉确认、按数量收尾。
+18 轮完整仿真结果见 summary_18_runs.json；完整仿真的构建另需 CUDA 与有权使用的 FAEP 适配 LKH 包。

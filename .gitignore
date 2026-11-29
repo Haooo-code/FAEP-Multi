@@ -1,0 +1,7 @@
+workspace/
+core_runtime/
+validation/runs/
+evidence/verification_logs/
+__pycache__/
+*.pyc
+*.bag
